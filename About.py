@@ -35,3 +35,7 @@ class AboutWindow(QWidget):
         linkedin_label.setGeometry(20, 355, 280, 30)
         linkedin_label.setStyleSheet("font-size: 14px;")
         linkedin_label.setOpenExternalLinks(True)
+        github_label = QLabel('<a href="https://github.com/RonShnider/HW4">Code on GitHub</a>', self)
+        github_label.setGeometry(20, 385, 280, 30)
+        github_label.setStyleSheet("font-size: 14px;")
+        github_label.setOpenExternalLinks(True)
