@@ -16,6 +16,11 @@ class GradeFixerWindow (QMainWindow) :
         self.corrected_grades = []
         self.selected_file = ''
 
+        self.csv_title_row = ''
+        self.credits_window = AboutWindow()
+        self.initUI()
+        
+
     
 
 
