@@ -103,6 +103,22 @@ class GradeFixerWindow (QMainWindow) :
             self.scores_grid.setItem(row, 1, QTableWidgetItem(str(self.original_grades[row])))
             self.scores_grid.setItem(row, 2, QTableWidgetItem(str(self.corrected_grades[row])))
 
+
+    def add_extra_points(self):
+        if self.selected_file == '':
+            self.feedback_text.setText("Please choose a grades file first")
+            return
+
+        bonus = self.extra_points_box.value()
+        for i in range(len(self.original_grades)):
+            fixed = self.original_grades[i] + bonus
+            if fixed > 100:
+                fixed = 100.0
+            self.corrected_grades[i] = fixed
+
+        self.refresh_scores_grid()
+        self.feedback_text.setText(f"Added {bonus} points (max grade is 100)")
+
          
     
         
