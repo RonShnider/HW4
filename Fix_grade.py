@@ -4,7 +4,7 @@ import subprocess
 
 
 from PySide6.QtWidgets import ( QApplication , QMainWindow , QWidget , QVBoxLayout , QHBoxLayout ,QPushButton , QLabel , QSpinBox , QTableWidgetItem , QFileDialog , QTableWidget) 
-
+from PySide6.QtCore import Qt 
 from About import AboutWindow
 
 class GradeFixerWindow (QMainWindow) :
@@ -25,6 +25,7 @@ class GradeFixerWindow (QMainWindow) :
 
         self.heading_text = QLabel("Grades corrector") 
         self.heading_text.setObjectName("heading_text") 
+        self.heading_text.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.pick_csv_btn = QPushButton("Choose Grades File")
         self.pick_csv_btn.clicked.connect(self.pick_csv)
@@ -53,15 +54,20 @@ class GradeFixerWindow (QMainWindow) :
         self.feedback_text = QLabel("No file loaded yet")
         self.feedback_text.setObjectName("feedback_text")
 
+
+        points_row = QHBoxLayout()
+        points_row.addWidget(self.points_caption)
+        points_row.addWidget(self.extra_points_box)
+        points_row.addStretch()
+
         bottom_row = QHBoxLayout()
         bottom_row.addWidget(self.save_changes_btn)
         bottom_row.addWidget(self.info_btn)
-
         main_column = QVBoxLayout()
         main_column.addWidget(self.heading_text)
         main_column.addWidget(self.pick_csv_btn)
-        main_column.addWidget(self.points_caption)
-        main_column.addWidget(self.extra_points_box)
+        main_column.addLayout(points_row)
+        
         main_column.addWidget(self.scores_grid)
         main_column.addLayout(bottom_row)
         main_column.addWidget(self.feedback_text)
