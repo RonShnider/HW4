@@ -132,7 +132,19 @@ class GradeFixerWindow (QMainWindow) :
 
         self.feedback_text.setText("File updated")
         self.launch_in_excel()
-        
+
+
+    def launch_in_excel(self):
+        if sys.platform == "win32":
+            os.startfile(self.selected_file)
+        elif sys.platform == "darwin":
+            subprocess.call(["open", self.selected_file])
+        else:
+            subprocess.call(["xdg-open", self.selected_file])
+
+
+    def show_info(self):
+        self.credits_window.show()
 
     
 
