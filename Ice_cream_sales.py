@@ -9,3 +9,74 @@ from PySide6.QtCore import Qt
 from About import AboutWindow
 
 
+
+class SalesPlotWindow(QMainWindow):
+
+    def __init__(self):
+        super().__init__()
+
+        self.temps_list = []
+        self.income_list = []
+        self.csv_path = ''
+
+        self.credits_window = AboutWindow()
+        self.initUI()
+        self.plot_sales()
+
+
+    
+    def initUI(self):
+        self.setWindowTitle("Ice Cream Sales")
+        self.setGeometry(100, 100, 820, 640)
+
+        self.heading_text = QLabel("Ice Cream Truck Sales vs. Temperature")
+        self.heading_text.setObjectName("heading_text")
+        self.heading_text.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.load_sales_btn = QPushButton("Choose Sales File")
+        self.load_sales_btn.clicked.connect(self.load_sales_file)
+
+        self.info_btn = QPushButton("About")
+        self.info_btn.clicked.connect(self.show_info)
+
+        top_row = QHBoxLayout()
+        top_row.addWidget(self.load_sales_btn)
+        top_row.addWidget(self.info_btn)
+
+        self.plot_figure = Figure()
+        self.plot_canvas = FigureCanvasQTAgg(self.plot_figure)
+        self.plot_canvas.setMinimumSize(500, 400)
+        self.plot_ax = self.plot_figure.add_subplot()
+
+        self.plot_tools = NavigationToolbar2QT(self.plot_canvas, self)
+        self.plot_tools.hide()
+        self.plot_tools.zoom()
+
+        self.reset_view_btn = QPushButton("Reset Zoom")
+        self.reset_view_btn.setObjectName("small_btn")
+        self.reset_view_btn.clicked.connect(self.plot_tools.home)
+
+        self.export_png_btn = QPushButton("Save Graph")
+        self.export_png_btn.setObjectName("small_btn")
+        self.export_png_btn.clicked.connect(self.plot_tools.save_figure)
+
+        graph_row = QHBoxLayout()
+        graph_row.addStretch()
+        graph_row.addWidget(self.reset_view_btn)
+        graph_row.addWidget(self.export_png_btn)
+        graph_row.addStretch()
+
+        self.feedback_text = QLabel("No file loaded yet. Drag a rectangle on the graph to zoom in.")
+        self.feedback_text.setObjectName("feedback_text")
+
+        main_column = QVBoxLayout()
+        main_column.addWidget(self.heading_text)
+        main_column.addLayout(top_row)
+        main_column.addWidget(self.plot_canvas)
+        main_column.addLayout(graph_row)
+        main_column.addWidget(self.feedback_text)
+
+        holder = QWidget()
+        holder.setLayout(main_column)
+        self.setCentralWidget(holder)
+    
