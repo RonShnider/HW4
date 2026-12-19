@@ -31,3 +31,30 @@ QPushButton {
     padding: 9px 16px;
     font-weight: bold;
 }
+
+
+
+QPushButton:hover {
+    background-color: #14a396;
+}
+
+QPushButton:pressed {
+    background-color: #0b4f4a;
+}
+
+QPushButton#save_changes_btn {
+    background-color: #ea580c;
+}
+
+
+
+QPushButton#save_changes_btn:hover {
+    background-color: #f97316;
+}
+
+QSpinBox {
+    background-color: white;
+    border: 1px solid #9fb8b4;
+    border-radius: 6px;
+    padding: 5px;
+}
