@@ -120,7 +120,18 @@ class GradeFixerWindow (QMainWindow) :
         self.feedback_text.setText(f"Added {bonus} points (max grade is 100)")
 
          
-    
+    def save_changes(self):
+        if self.selected_file == '':
+            self.feedback_text.setText("Please choose a grades file first")
+            return
+
+        with open(self.selected_file, 'w') as f:
+            f.write(self.csv_title_row + "\n")
+            for i in range(len(self.student_ids)):
+                f.write(f"{self.student_ids[i]},{self.corrected_grades[i]}\n")
+
+        self.feedback_text.setText("File updated")
+        self.launch_in_excel()
         
 
     
