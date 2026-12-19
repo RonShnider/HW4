@@ -74,3 +74,31 @@ QTableWidget {
     selection-background-color: #99e0d8;
     selection-color: #1f2d2b;
 }
+
+
+QHeaderView::section {
+    background-color: #d5ebe8;
+    color: #0b4f4a;
+    font-weight: bold;
+    padding: 6px;
+    border: none;
+    border-bottom: 2px solid #0f766e;
+}
+
+
+
+
+
+QPushButton#small_btn {
+    background-color: white;
+    color: #0f766e;
+    border: 1px solid #0f766e;
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 10pt;
+    font-weight: normal;
+}
+
+QPushButton#small_btn:hover {
+    background-color: #d5ebe8;
+}
