@@ -36,7 +36,41 @@ class GradeFixerWindow (QMainWindow) :
         self.extra_points_box.setSuffix("points")
         self.extra_points_box.editingFinished.connect(self.add_extra_points)
         self.scores_grid = QTableWidget(50, 3)
-        self.scores_grid.setHorizontalHeaderLabels( ["ID" , "Original Grades" , "Corrected Grades"] )             
+        self.scores_grid.setHorizontalHeaderLabels( ["ID" , "Original Grades" , "Corrected Grades"] )     
+
+        self.scores_grid.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self.scores_grid.setColumnWidth(0, 160)
+        self.scores_grid.setColumnWidth(1, 160)
+        self.scores_grid.horizontalHeader().setStretchLastSection(True)
+
+        self.save_changes_btn = QPushButton("Update File")
+        self.save_changes_btn.setObjectName("save changes btn")
+        self.save_changes_btn.clicked.connect(self.save_changes)
+
+        self.info_btn = QPushButton("About")
+        self.info_btn.clicked.connect(self.show_info)
+
+        self.feedback_text = QLabel("No file loaded yet")
+        self.feedback_text.setObjectName("feedback text")
+
+        bottom_row = QHBoxLayout()
+        bottom_row.addWidget(self.save_changes_btn)
+        bottom_row.addWidget(self.info_btn)
+
+        main_column = QVBoxLayout()
+        main_column.addWidget(self.heading_text)
+        main_column.addWidget(self.pick_csv_btn)
+        main_column.addWidget(self.points_caption)
+        main_column.addWidget(self.extra_points_box)
+        main_column.addWidget(self.scores_grid)
+        main_column.addLayout(bottom_row)
+        main_column.addWidget(self.feedback_text)
+
+        holder = QWidget()
+        holder.setLayout(main_column)
+        self.setCentralWidget(holder)
+
+    
         
 
     
