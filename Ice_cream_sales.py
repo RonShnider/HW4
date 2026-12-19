@@ -79,4 +79,26 @@ class SalesPlotWindow(QMainWindow):
         holder = QWidget()
         holder.setLayout(main_column)
         self.setCentralWidget(holder)
-    
+
+
+
+
+    def load_sales_file(self):
+        chosen_path, _ = QFileDialog.getOpenFileName(self, "Choose a sales file")
+        if chosen_path == '':
+            return
+
+        self.csv_path = chosen_path
+        self.temps_list.clear()
+        self.income_list.clear()
+
+        with open(self.csv_path, 'r') as f:
+            next(f)  # skip the header line
+            for line in f:
+                if line.strip() != '':
+                    t, r = line.strip().split(',')
+                    self.temps_list.append(float(t))
+                    self.income_list.append(float(r))
+
+        self.feedback_text.setText(f"Loaded {len(self.temps_list)} days of sales")
+        self.plot_sales()
