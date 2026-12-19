@@ -132,3 +132,18 @@ class SalesPlotWindow(QMainWindow):
         self.plot_figure.tight_layout()
         self.plot_canvas.draw()
         self.plot_tools.update()  
+
+
+    def show_info(self):
+        self.credits_window.show()
+
+
+if __name__ == "__main__":
+    app = QApplication()
+
+    with open("style.qss") as f:
+        app.setStyleSheet(f.read())
+
+    window = SalesPlotWindow()
+    window.show()
+    app.exec()
