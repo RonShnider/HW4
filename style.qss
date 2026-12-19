@@ -58,3 +58,19 @@ QSpinBox {
     border-radius: 6px;
     padding: 5px;
 }
+
+
+
+QSpinBox:focus {
+    border: 2px solid #0f766e;
+}
+
+QTableWidget {
+    background-color: white;
+    alternate-background-color: #eef5f4;
+    gridline-color: #d6e2e0;
+    border: 1px solid #9fb8b4;
+    border-radius: 6px;
+    selection-background-color: #99e0d8;
+    selection-color: #1f2d2b;
+}
