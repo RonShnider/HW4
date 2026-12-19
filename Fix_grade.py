@@ -75,6 +75,28 @@ class GradeFixerWindow (QMainWindow) :
             if chosen_path == '':
                 return
 
+            self.selected_file = chosen_path
+
+            self.student_ids.clear()
+            self.original_grades.clear()
+            self.corrected_grades.clear()
+
+            with open(self.selected_file, 'r') as f:
+                self.csv_title_row = f.readline().strip()
+                for line in f:
+                    if line.strip() != '':
+                        sid, mark = line.strip().split(',')
+                        self.student_ids.append(sid)
+                        self.original_grades.append(float(mark))
+                        self.corrected_grades.append(float(mark))
+
+
+            self.extra_points_box.setValue(0)
+            self.refresh_scores_grid()
+            self.feedback_text.setText(f"Loaded {len(self.student_ids)} students")
+
+            
+
          
     
         
