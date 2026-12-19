@@ -102,3 +102,33 @@ class SalesPlotWindow(QMainWindow):
 
         self.feedback_text.setText(f"Loaded {len(self.temps_list)} days of sales")
         self.plot_sales()
+
+
+
+
+    def plot_sales(self):
+        self.plot_ax.clear()
+
+        self.plot_ax.spines["top"].set_visible(False)
+        self.plot_ax.spines["right"].set_visible(False)
+        self.plot_ax.set_title("Revenue vs. Temperature", fontweight="bold")
+        self.plot_ax.set_xlabel("Outdoor Temperature (°C)")
+        self.plot_ax.set_ylabel("Revenue ($)")
+
+        if len(self.temps_list) > 0:
+            self.plot_ax.scatter(self.temps_list, self.income_list, s=1,
+                                 color="#1d4ed8", label="Daily sales")
+
+            
+            slope, intercept = np.polyfit(self.temps_list, self.income_list, 1)
+            trend_x = np.linspace(min(self.temps_list), max(self.temps_list), 100)
+            trend_y = np.polyval([slope, intercept], trend_x)
+            self.plot_ax.plot(trend_x, trend_y, color="red", label="Trend line")
+
+            self.plot_ax.text(0.03, 0.88, f"y = {slope:.2f}x {intercept:+.2f}",
+                              transform=self.plot_ax.transAxes, fontsize=12, color="red")
+            self.plot_ax.legend(loc="lower right")
+
+        self.plot_figure.tight_layout()
+        self.plot_canvas.draw()
+        self.plot_tools.update()  
