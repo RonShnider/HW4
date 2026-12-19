@@ -19,7 +19,7 @@ class AboutWindow(QWidget):
         self.photo_label = QLabel(self)
         self.photo_label.setGeometry(60, 65, 200, 200)
         self.photo_label.setStyleSheet("border: 2px solid darkblue;")
-        photo = QPixmap("Q3/my_photo.jpeg")
+        photo = QPixmap("my_photo.jpeg")
         photo = photo.scaled(200, 200)
         self.photo_label.setPixmap(photo)
 
