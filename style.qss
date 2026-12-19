@@ -13,3 +13,10 @@ QLabel#heading_text {
     color: #0f766e;
     padding: 4px 0px;
 }
+
+
+
+QLabel#feedback_text {
+    color: #52615e;
+    font-style: italic;
+}
