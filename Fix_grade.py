@@ -70,6 +70,12 @@ class GradeFixerWindow (QMainWindow) :
         holder.setLayout(main_column)
         self.setCentralWidget(holder)
 
+    def pick_csv(self):
+            chosen_path, _ = QFileDialog.getOpenFileName(self, "Choose a grades file")
+            if chosen_path == '':
+                return
+
+         
     
         
 
