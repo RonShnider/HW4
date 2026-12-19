@@ -24,7 +24,7 @@ class GradeFixerWindow (QMainWindow) :
         self.setGeometry(100,100,560,720)
 
         self.heading_text = QLabel("Grades corrector") 
-        self.heading_text.setObjectName("heading text") 
+        self.heading_text.setObjectName("heading_text") 
 
         self.pick_csv_btn = QPushButton("Choose Grades File")
         self.pick_csv_btn.clicked.connect(self.pick_csv)
@@ -44,14 +44,14 @@ class GradeFixerWindow (QMainWindow) :
         self.scores_grid.horizontalHeader().setStretchLastSection(True)
 
         self.save_changes_btn = QPushButton("Update File")
-        self.save_changes_btn.setObjectName("save changes btn")
+        self.save_changes_btn.setObjectName("save_changes_btn")
         self.save_changes_btn.clicked.connect(self.save_changes)
 
         self.info_btn = QPushButton("About")
         self.info_btn.clicked.connect(self.show_info)
 
         self.feedback_text = QLabel("No file loaded yet")
-        self.feedback_text.setObjectName("feedback text")
+        self.feedback_text.setObjectName("feedback_text")
 
         bottom_row = QHBoxLayout()
         bottom_row.addWidget(self.save_changes_btn)

@@ -1,0 +1,8 @@
+
+QWidget {
+    background-color: #f4f7f6;
+    color: #1f2d2b;
+    font-size: 11pt;
+}
+
+
