@@ -95,7 +95,13 @@ class GradeFixerWindow (QMainWindow) :
             self.refresh_scores_grid()
             self.feedback_text.setText(f"Loaded {len(self.student_ids)} students")
 
-            
+
+    def refresh_scores_grid(self):
+        self.scores_grid.clearContents()
+        for row in range(len(self.student_ids)):
+            self.scores_grid.setItem(row, 0, QTableWidgetItem(self.student_ids[row]))
+            self.scores_grid.setItem(row, 1, QTableWidgetItem(str(self.original_grades[row])))
+            self.scores_grid.setItem(row, 2, QTableWidgetItem(str(self.corrected_grades[row])))
 
          
     
