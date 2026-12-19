@@ -3,7 +3,7 @@ import sys
 import subprocess 
 
 
-from Pyside6.QtWidgets import ( QApplication , QMainWindow , QWidget , QVBoxLayout , QHBoxLayout ,QPushButton , QLabel , QSpinBox , QTableWidgetItem , QFileDialog) 
+from PySide6.QtWidgets import ( QApplication , QMainWindow , QWidget , QVBoxLayout , QHBoxLayout ,QPushButton , QLabel , QSpinBox , QTableWidgetItem , QFileDialog , QTableWidget) 
 
 from About import AboutWindow
 
