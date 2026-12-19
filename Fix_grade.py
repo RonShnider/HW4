@@ -148,5 +148,14 @@ class GradeFixerWindow (QMainWindow) :
 
     
 
+if __name__ == "__main__":
+    app = QApplication()
+
+    with open("style.qss") as f:
+        app.setStyleSheet(f.read())
+
+    window = GradeFixerWindow()
+    window.show()
+    app.exec()
 
 
